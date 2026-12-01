@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dona lo que no uses | ODS 1 - Fin de la pobreza</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">ODS 1 · Fin de la pobreza</span>
+      <h1>Dona lo que no uses</h1>
+      <p>
+        Más de 700 millones de personas todavía viven en la pobreza extrema.
+        Dale una segunda vida a tu ropa: tómale una foto y compártela con quien la necesita.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section">
+      <h2>Publicar una prenda para donar</h2>
+      <form id="donation-form">
+        <div class="field">
+          <label for="garment-photo">Foto de la prenda</label>
+          <input
+            type="file"
+            id="garment-photo"
+            accept="image/*"
+            capture="environment"
+            required
+          />
+          <div id="photo-preview" class="photo-preview hidden">
+            <img id="preview-img" src="" alt="Vista previa de la prenda" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="garment-name">Nombre de la prenda</label>
+          <input
+            type="text"
+            id="garment-name"
+            placeholder="Ej. Chamarra de mezclilla, Suéter..."
+            required
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="garment-size">Talla</label>
+            <select id="garment-size" required>
+              <option value="">Selecciona</option>
+              <option value="Infantil">Infantil</option>
+              <option value="CH">CH (Chica)</option>
+              <option value="M">M (Mediana)</option>
+              <option value="G">G (Grande)</option>
+              <option value="XG">XG (Extra Grande)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="garment-condition">Estado</label>
+            <select id="garment-condition" required>
+              <option value="">Selecciona</option>
+              <option value="Como nueva">Como nueva</option>
+              <option value="Buen estado">Buen estado</option>
+              <option value="Usada">Usada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="garment-desc">Descripción / punto de entrega</label>
+          <textarea
+            id="garment-desc"
+            rows="3"
+            placeholder="Describe brevemente la prenda y cómo coordinar la entrega..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Publicar donación</button>
+      </form>
+    </section>
+
+    <section class="gallery-section">
+      <h2>Prendas disponibles</h2>
+      <div id="garments-grid" class="garments-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Proyecto escolar · Objetivos de Desarrollo Sostenible (ODS 1)</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
