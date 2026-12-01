@@ -89,13 +89,6 @@ window.RedSolidariaUI = (function () {
 
     return `
       <a class="rs-skip-link" href="#contenido">Saltar al contenido</a>
-      <div id="rsDemoBanner" class="rs-demo-banner d-none" role="status">
-        <div class="container d-flex flex-wrap align-items-center justify-content-center gap-2 text-center">
-          <i class="bi bi-cone-striped" aria-hidden="true"></i>
-          <span><strong>Modo demostración</strong><span class="d-none d-md-inline">: se muestran datos de ejemplo porque el servidor PHP/MySQL no está disponible.</span><span class="d-md-none"> · datos de ejemplo</span></span>
-          <button type="button" id="rsDemoReset">Reiniciar datos</button>
-        </div>
-      </div>
       <nav class="navbar navbar-expand-lg navbar-dark rs-navbar sticky-top" aria-label="Principal">
         <div class="container">
           <a class="rs-brand" href="${pageUrl('inicio')}">
@@ -204,22 +197,6 @@ window.RedSolidariaUI = (function () {
         toast('Redes sociales disponibles próximamente.', 'info');
       });
     });
-
-    const api = window.RedSolidariaAPI;
-    if (api) {
-      api.onDemoMode(() => {
-        const banner = document.getElementById('rsDemoBanner');
-        if (banner) banner.classList.remove('d-none');
-      });
-      const resetBtn = document.getElementById('rsDemoReset');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          window.RedSolidariaMock.reset();
-          api.resetDemoMode();
-          window.location.reload();
-        });
-      }
-    }
   }
 
   /** Convierte los href data-page-link en URLs correctas según el modo de acceso. */

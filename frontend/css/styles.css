@@ -98,26 +98,6 @@ a {
   top: 0.75rem;
 }
 
-/* ---------- Banner modo demostración ---------- */
-.rs-demo-banner {
-  background: repeating-linear-gradient(-45deg, #fff5cc, #fff5cc 12px, #fff0b3 12px, #fff0b3 24px);
-  color: #6b4d00;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid #f3dd85;
-}
-
-.rs-demo-banner button {
-  background: none;
-  border: none;
-  color: inherit;
-  text-decoration: underline;
-  font-weight: 700;
-  padding: 0;
-  font-size: inherit;
-}
-
 /* ---------- Barra de navegación ---------- */
 .rs-navbar {
   background-color: rgba(15, 53, 97, 0.97);
