@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Registra una donación de ropa en buen estado en Red Solidaria." />
+  <meta name="theme-color" content="#0f3561" />
+  <title>Red Solidaria - Registrar donación</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230f3561'/%3E%3Cpath d='M11 6L4 11.5L7.8 16.5L11 14.3V30H25V14.3L28.2 16.5L32 11.5L25 6H22.2C21.4 8 19.8 9.2 18 9.2C16.2 9.2 14.6 8 13.8 6H11Z' fill='%23F7CA18'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="rs-header"></div>
+
+  <main id="contenido" class="rs-page-section">
+    <div class="container">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb rs-breadcrumb">
+          <li class="breadcrumb-item"><a href="inicio.html" data-page-link="inicio">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Registrar donación</li>
+        </ol>
+      </nav>
+
+      <header class="rs-page-header">
+        <div class="rs-page-icon-teal" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <path d="M11 6L4 11.5L7.8 16.5L11 14.3V30H25V14.3L28.2 16.5L32 11.5L25 6H22.2C21.4 8 19.8 9.2 18 9.2C16.2 9.2 14.6 8 13.8 6H11Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="rs-page-title">Registrar donación</h1>
+          <p class="rs-page-subtitle">Ingresa los datos de la ropa que deseas donar. Toma menos de 2 minutos.</p>
+        </div>
+      </header>
+
+      <div id="alertContainer" class="mb-3"></div>
+
+      <div class="row g-4">
+        <!-- Formulario -->
+        <div class="col-lg-8">
+          <section class="rs-card rs-form-card" id="formCard">
+            <form id="formDonacion" novalidate>
+              <h2 class="rs-form-section-title"><span class="num">1</span> ¿Qué vas a donar?</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label for="tipo_prenda" class="form-label rs-form-label">Tipo de prenda<span class="rs-required">*</span></label>
+                  <select id="tipo_prenda" name="tipo_prenda" class="form-select rs-form-select" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Playeras">Playeras</option>
+                    <option value="Chamarras">Chamarras</option>
+                    <option value="Suéteres">Suéteres</option>
+                    <option value="Pantalones">Pantalones</option>
+                    <option value="Vestidos">Vestidos</option>
+                    <option value="Calzado">Calzado</option>
+                    <option value="Ropa infantil">Ropa infantil</option>
+                    <option value="Accesorios">Accesorios</option>
+                  </select>
+                  <div class="invalid-feedback">Selecciona el tipo de prenda.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="talla" class="form-label rs-form-label">Talla<span class="rs-required">*</span></label>
+                  <select id="talla" name="talla" class="form-select rs-form-select" required>
+                    <option value="">Selecciona una talla</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="G">G</option>
+                    <option value="XL">XL</option>
+                    <option value="M, L">M, L</option>
+                    <option value="M, G">M, G</option>
+                    <option value="S, M, L">S, M, L</option>
+                    <option value="Infantil">Infantil</option>
+                    <option value="Unitalla">Unitalla</option>
+                  </select>
+                  <div class="invalid-feedback">Selecciona una talla.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="cantidad" class="form-label rs-form-label">Cantidad de prendas<span class="rs-required">*</span></label>
+                  <div class="rs-stepper" data-stepper>
+                    <button type="button" data-step="-1" aria-label="Disminuir cantidad"><i class="bi bi-dash"></i></button>
+                    <input type="number" id="cantidad" name="cantidad" class="form-control rs-form-control" value="1" min="1" max="500" required />
+                    <button type="button" data-step="1" aria-label="Aumentar cantidad"><i class="bi bi-plus"></i></button>
+                  </div>
+                  <div class="invalid-feedback" id="cantidadError">Ingresa una cantidad válida (entre 1 y 500).</div>
+                </div>
+              </div>
+
+              <hr class="rs-form-divider" />
+
+              <h2 class="rs-form-section-title"><span class="num">2</span> ¿En qué estado está?</h2>
+              <fieldset>
+                <legend class="form-label rs-form-label fs-6">Estado de la prenda<span class="rs-required">*</span></legend>
+                <div class="rs-chip-group" id="estadoGroup">
+                  <input type="radio" name="estado_prenda" id="ep1" value="Nueva" /><label for="ep1"><i class="bi bi-stars"></i> Nueva</label>
+                  <input type="radio" name="estado_prenda" id="ep2" value="Como nueva" /><label for="ep2"><i class="bi bi-gem"></i> Como nueva</label>
+                  <input type="radio" name="estado_prenda" id="ep3" value="Buen estado" /><label for="ep3"><i class="bi bi-hand-thumbs-up"></i> Buen estado</label>
+                  <input type="radio" name="estado_prenda" id="ep4" value="Usada (en buen estado)" /><label for="ep4"><i class="bi bi-recycle"></i> Usada (en buen estado)</label>
+                </div>
+                <div class="invalid-feedback" id="estadoError">Selecciona el estado de conservación de la prenda.</div>
+              </fieldset>
+
+              <div class="mt-4">
+                <label for="descripcion" class="form-label rs-form-label">Descripción <span class="text-muted fw-normal">(opcional)</span></label>
+                <textarea id="descripcion" name="descripcion" class="form-control rs-form-control" rows="3" maxlength="600"
+                          placeholder="Ej. Playeras de algodón en colores claros, lavadas y dobladas."></textarea>
+                <div class="rs-char-count"><span id="descCount">0</span>/600</div>
+              </div>
+
+              <hr class="rs-form-divider" />
+
+              <h2 class="rs-form-section-title"><span class="num">3</span> Fotos <span class="text-muted fw-normal small">(opcional · vista previa)</span></h2>
+              <label class="rs-dropzone d-block" id="dropzone" for="fotos">
+                <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                <div class="fw-semibold mt-2 text-dark">Arrastra imágenes aquí o haz clic para elegir</div>
+                <small>JPG o PNG · hasta 3 fotos. En este prototipo las fotos no se envían al servidor.</small>
+                <input type="file" id="fotos" accept="image/*" multiple class="visually-hidden" />
+              </label>
+              <div class="rs-thumbs" id="thumbs"></div>
+
+              <div class="form-check mt-4">
+                <input class="form-check-input" type="checkbox" id="confirmo" />
+                <label class="form-check-label small" for="confirmo">
+                  Confirmo que las prendas están limpias y en condiciones de volver a usarse.
+                </label>
+              </div>
+
+              <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+                <button type="reset" class="btn btn-rs-ghost"><i class="bi bi-eraser"></i> Limpiar</button>
+                <button type="submit" id="btnGuardar" class="btn btn-rs-navy px-4 py-2">
+                  <i class="bi bi-floppy"></i>
+                  <span>Guardar donación</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Comprobante tras registrar -->
+          <section class="rs-card rs-form-card text-center d-none" id="successCard" tabindex="-1" aria-live="polite">
+            <div class="rs-page-icon-teal mx-auto mb-3" style="width:72px;height:72px;border-radius:50%;font-size:2rem;"><i class="bi bi-check-lg"></i></div>
+            <h2 class="rs-section-title">¡Gracias por tu donación!</h2>
+            <p class="text-muted mb-1">Tu donación se registró y ya aparece como <strong>Disponible</strong> en el catálogo.</p>
+            <p class="mb-4">Folio: <strong id="successFolio" style="color: var(--rs-navy); letter-spacing: .05em;">—</strong></p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="donaciones.html" data-page-link="donaciones" class="btn btn-rs-navy"><i class="bi bi-grid"></i> Ver en catálogo</a>
+              <a href="seguimiento.html" data-page-link="seguimiento" class="btn btn-rs-ghost"><i class="bi bi-truck"></i> Ir a seguimiento</a>
+              <button type="button" class="btn btn-rs-yellow" id="btnOtra"><i class="bi bi-plus-lg"></i> Registrar otra</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Lateral: vista previa, consejos y puntos de acopio -->
+        <aside class="col-lg-4">
+          <div class="rs-preview d-flex flex-column gap-4">
+            <div>
+              <div class="rs-preview-label">Así se verá en el catálogo</div>
+              <div id="previewCard"></div>
+            </div>
+
+            <div class="rs-card rs-card-pad">
+              <h2 class="rs-card-title"><i class="bi bi-lightbulb text-warning me-1"></i> Consejos para donar</h2>
+              <ul class="rs-tip-list">
+                <li><i class="bi bi-check2-circle"></i> Lava y dobla las prendas antes de entregarlas.</li>
+                <li><i class="bi bi-check2-circle"></i> Agrupa por tipo y talla: un registro por lote.</li>
+                <li><i class="bi bi-check2-circle"></i> Evita prendas con roturas, manchas o humedad.</li>
+                <li><i class="bi bi-check2-circle"></i> En invierno, chamarras y suéteres son lo más solicitado.</li>
+              </ul>
+            </div>
+
+            <div class="rs-card rs-card-pad">
+              <h2 class="rs-card-title"><i class="bi bi-geo-alt text-danger me-1"></i> Puntos de acopio</h2>
+              <div class="rs-location">
+                <span class="pin"><i class="bi bi-mortarboard"></i></span>
+                <div><strong>UT Morelia · Edificio A</strong><small>Lun–Vie 9:00–17:00</small></div>
+              </div>
+              <div class="rs-location">
+                <span class="pin"><i class="bi bi-house-heart"></i></span>
+                <div><strong>Casa Hogar Esperanza</strong><small>Col. Centro · Sáb 10:00–14:00</small></div>
+              </div>
+              <div class="rs-location">
+                <span class="pin"><i class="bi bi-people"></i></span>
+                <div><strong>Centro Comunitario Vasco de Quiroga</strong><small>Lun–Sáb 8:00–20:00</small></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="rs-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/donar.js"></script>
+</body>
+</html>

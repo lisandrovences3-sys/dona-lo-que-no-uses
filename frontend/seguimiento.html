@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Seguimiento del estado de las donaciones de ropa registradas en Red Solidaria." />
+  <meta name="theme-color" content="#0f3561" />
+  <title>Red Solidaria - Seguimiento</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230f3561'/%3E%3Cpath d='M11 6L4 11.5L7.8 16.5L11 14.3V30H25V14.3L28.2 16.5L32 11.5L25 6H22.2C21.4 8 19.8 9.2 18 9.2C16.2 9.2 14.6 8 13.8 6H11Z' fill='%23F7CA18'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="rs-header"></div>
+
+  <main id="contenido" class="rs-page-section">
+    <div class="container">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb rs-breadcrumb">
+          <li class="breadcrumb-item"><a href="inicio.html" data-page-link="inicio">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Seguimiento</li>
+        </ol>
+      </nav>
+
+      <header class="rs-page-header flex-wrap">
+        <div class="rs-page-icon-outline" style="color: var(--rs-teal);" aria-hidden="true"><i class="bi bi-truck"></i></div>
+        <div>
+          <h1 class="rs-page-title">Seguimiento de donaciones</h1>
+          <p class="rs-page-subtitle">Consulta y actualiza el estado de las donaciones registradas.</p>
+        </div>
+        <div class="rs-page-header-actions d-flex gap-2">
+          <button type="button" class="btn btn-rs-ghost" id="btnExportar"><i class="bi bi-download"></i> <span class="d-none d-sm-inline">Exportar CSV</span></button>
+          <button type="button" class="btn btn-rs-ghost" id="btnRecargar" aria-label="Actualizar datos"><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+      </header>
+
+      <div id="alertContainer" class="mb-3"></div>
+
+      <!-- KPIs por estado (también funcionan como filtro) -->
+      <div class="row g-3 mb-4" id="kpis" role="group" aria-label="Filtrar por estado"></div>
+
+      <div class="row g-4">
+        <div class="col-xl-9">
+          <!-- Barra de herramientas -->
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div class="rs-input-icon flex-grow-1" style="max-width: 360px;">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <label for="buscarSeguimiento" class="visually-hidden">Buscar</label>
+              <input type="search" id="buscarSeguimiento" class="form-control rs-form-control" placeholder="Buscar prenda u organización…" />
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label for="filtroEstado" class="form-label mb-0 fw-semibold small text-muted text-nowrap">Estado:</label>
+              <select id="filtroEstado" class="form-select rs-form-select" style="width: auto; min-width: 160px;">
+                <option value="Todos">Todos</option>
+                <option value="Disponible">Disponible</option>
+                <option value="Solicitada">Solicitada</option>
+                <option value="En proceso">En proceso</option>
+                <option value="Entregada">Entregada</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tabla principal -->
+          <section class="rs-card rs-table-card">
+            <div class="table-responsive">
+              <table class="table rs-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Prenda</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Progreso</th>
+                    <th scope="col" class="text-center">Estado</th>
+                    <th scope="col" class="text-end">Actualizar</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaSeguimientoBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <p class="small text-muted mt-2 mb-0" id="tablaPie"></p>
+        </div>
+
+        <!-- Actividad reciente -->
+        <aside class="col-xl-3">
+          <div class="rs-card rs-card-pad">
+            <h2 class="rs-card-title mb-3"><i class="bi bi-activity me-1" style="color: var(--rs-teal);"></i> Actividad reciente</h2>
+            <ul class="rs-timeline" id="actividad"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="rs-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/seguimiento.js"></script>
+</body>
+</html>

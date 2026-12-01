@@ -1,0 +1,11 @@
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# Variables de entorno y respaldos locales
+.env
+*.log
+backups/*.sql

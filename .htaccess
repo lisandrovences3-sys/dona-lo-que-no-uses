@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex frontend/inicio.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # API REST
+  RewriteRule ^api/?(.*)$ backend/api/index.php?route=$1 [QSA,L]
+
+  # Recursos estáticos servidos desde /frontend cuando se usa URL limpia
+  RewriteRule ^(css|js|img)/(.*)$ frontend/$1/$2 [L]
+
+  # Rutas limpias de las 4 pantallas principales
+  RewriteRule ^inicio(\.html)?/?$ frontend/inicio.html [L]
+  RewriteRule ^donar(\.html)?/?$ frontend/donar.html [L]
+  RewriteRule ^donaciones(\.html)?/?$ frontend/donaciones.html [L]
+  RewriteRule ^seguimiento(\.html)?/?$ frontend/seguimiento.html [L]
+</IfModule>

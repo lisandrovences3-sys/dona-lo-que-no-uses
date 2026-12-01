@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Red Solidaria: dona ropa en buen estado y ayuda a personas de la comunidad de Morelia." />
+  <meta name="theme-color" content="#0f3561" />
+  <title>Red Solidaria - Inicio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230f3561'/%3E%3Cpath d='M11 6L4 11.5L7.8 16.5L11 14.3V30H25V14.3L28.2 16.5L32 11.5L25 6H22.2C21.4 8 19.8 9.2 18 9.2C16.2 9.2 14.6 8 13.8 6H11Z' fill='%23F7CA18'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="rs-header"></div>
+
+  <main id="contenido">
+    <!-- Hero principal -->
+    <section class="rs-hero-section">
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="rs-hero-pill"><span class="dot">Nuevo</span> Campaña invierno 2026 en marcha</span>
+            <h1 class="rs-hero-title">Dona ropa, comparte <span class="rs-highlight">oportunidades</span></h1>
+            <p class="rs-hero-subtitle">
+              Una plataforma para donar ropa en buen estado y hacerla llegar a personas y organizaciones de nuestra comunidad. Sin cuentas, sin complicaciones.
+            </p>
+            <div class="rs-hero-actions">
+              <a href="donar.html" data-page-link="donar" class="btn btn-rs-yellow">
+                <i class="bi bi-plus-lg"></i>
+                <span>Registrar donación</span>
+              </a>
+              <a href="donaciones.html" data-page-link="donaciones" class="btn btn-rs-ghost">
+                <i class="bi bi-grid"></i>
+                <span>Ver donaciones</span>
+              </a>
+            </div>
+            <div class="rs-hero-trust">
+              <div class="rs-avatar-stack" aria-hidden="true">
+                <span class="rs-avatar" style="background:#1fa3a3">MA</span>
+                <span class="rs-avatar" style="background:#0f3561">JL</span>
+                <span class="rs-avatar" style="background:#e5b708">SR</span>
+                <span class="rs-avatar" style="background:#583196">+</span>
+              </div>
+              <span><strong class="text-dark">+320 donantes</strong> ya compartieron su ropa este año</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="rs-hero-illustration-wrap">
+              <img src="img/hero-box.jpg" alt="Caja con ropa doblada lista para donación" class="rs-hero-illustration" />
+              <div class="rs-float-card one">
+                <span class="ico" style="background: var(--rs-teal-light); color: var(--rs-teal);"><i class="bi bi-heart-fill"></i></span>
+                <div><strong>1,248</strong><small>prendas entregadas</small></div>
+              </div>
+              <div class="rs-float-card two">
+                <span class="ico" style="background: var(--rs-yellow-soft); color: #8a6100;"><i class="bi bi-building"></i></span>
+                <div><strong>18 aliados</strong><small>organizaciones receptoras</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="rs-hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,120 480,10 820,65 C1090,108 1280,55 1440,12 L1440,120 L0,120 Z" fill="#1FA3A3" />
+        <path d="M0,18 C210,85 370,112 580,104 L580,120 L0,120 Z" fill="#0F3561" />
+        <path d="M980,120 C1150,70 1300,45 1440,8 L1440,120 Z" fill="#F7CA18" />
+      </svg>
+    </section>
+
+    <!-- Impacto -->
+    <section class="rs-impact" aria-label="Impacto de la red">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-md-3 rs-stat">
+            <div class="rs-stat-value" data-count="1248">0</div>
+            <div class="rs-stat-label">Prendas entregadas</div>
+          </div>
+          <div class="col-6 col-md-3 rs-stat">
+            <div class="rs-stat-value" data-count="326">0</div>
+            <div class="rs-stat-label">Donantes</div>
+          </div>
+          <div class="col-6 col-md-3 rs-stat">
+            <div class="rs-stat-value" data-count="18">0</div>
+            <div class="rs-stat-label">Organizaciones aliadas</div>
+          </div>
+          <div class="col-6 col-md-3 rs-stat">
+            <div class="rs-stat-value" data-count="2" data-suffix=" t">0</div>
+            <div class="rs-stat-label">Textiles fuera del relleno sanitario</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="rs-section" id="como-funciona">
+      <div class="container">
+        <div class="text-center mb-5 rs-reveal">
+          <span class="rs-eyebrow"><i class="bi bi-lightning-charge-fill"></i> Cómo funciona</span>
+          <h2 class="rs-section-title">Tres pasos para que tu ropa llegue a quien la necesita</h2>
+          <p class="rs-section-lead">Todo el proceso es transparente: puedes consultar el estado de cada donación en cualquier momento.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 rs-reveal">
+            <div class="rs-info-card">
+              <span class="rs-step-number" aria-hidden="true">01</span>
+              <div class="rs-step-icon" style="background-color: var(--rs-teal-light); color: var(--rs-teal);">
+                <i class="bi bi-plus-circle-fill"></i>
+              </div>
+              <h3 class="rs-card-title">Registra tus prendas</h3>
+              <p class="text-muted mb-0">Captura tipo de prenda, talla, cantidad, estado y una breve descripción sin crear cuenta.</p>
+            </div>
+          </div>
+          <div class="col-md-4 rs-reveal" style="transition-delay: 0.1s;">
+            <div class="rs-info-card">
+              <span class="rs-step-number" aria-hidden="true">02</span>
+              <div class="rs-step-icon" style="background-color: var(--rs-navy-soft); color: var(--rs-navy);">
+                <i class="bi bi-layers-fill"></i>
+              </div>
+              <h3 class="rs-card-title">Las organizaciones solicitan</h3>
+              <p class="text-muted mb-0">Las organizaciones receptoras filtran las prendas disponibles y registran su solicitud en segundos.</p>
+            </div>
+          </div>
+          <div class="col-md-4 rs-reveal" style="transition-delay: 0.2s;">
+            <div class="rs-info-card">
+              <span class="rs-step-number" aria-hidden="true">03</span>
+              <div class="rs-step-icon" style="background-color: var(--rs-yellow-soft); color: #8a6100;">
+                <i class="bi bi-truck"></i>
+              </div>
+              <h3 class="rs-card-title">Sigue cada entrega</h3>
+              <p class="text-muted mb-0">Consulta si una donación está disponible, solicitada, en proceso o entregada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="rs-section rs-section-white">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 rs-reveal">
+          <div>
+            <span class="rs-eyebrow"><i class="bi bi-tags-fill"></i> Categorías</span>
+            <h2 class="rs-section-title mb-0">¿Qué puedes donar?</h2>
+          </div>
+          <a href="donaciones.html" data-page-link="donaciones" class="btn btn-rs-ghost">Ver todo el catálogo <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3 g-md-4">
+          <div class="col-6 col-lg-3 rs-reveal">
+            <a class="rs-category" href="donaciones.html?tipo=Playeras" data-category="Playeras">
+              <img src="img/playeras.jpg" alt="" loading="lazy" />
+              <div class="rs-category-label"><div><strong>Playeras</strong><small>Algodón, deportivas</small></div><span class="arrow"><i class="bi bi-arrow-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-6 col-lg-3 rs-reveal" style="transition-delay: 0.08s;">
+            <a class="rs-category" href="donaciones.html?tipo=Chamarras" data-category="Chamarras">
+              <img src="img/chamarras.jpg" alt="" loading="lazy" />
+              <div class="rs-category-label"><div><strong>Chamarras</strong><small>Ideal para invierno</small></div><span class="arrow"><i class="bi bi-arrow-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-6 col-lg-3 rs-reveal" style="transition-delay: 0.16s;">
+            <a class="rs-category" href="donaciones.html?tipo=Suéteres" data-category="Suéteres">
+              <img src="img/sueteres.jpg" alt="" loading="lazy" />
+              <div class="rs-category-label"><div><strong>Suéteres</strong><small>Tejidos y sudaderas</small></div><span class="arrow"><i class="bi bi-arrow-right"></i></span></div>
+            </a>
+          </div>
+          <div class="col-6 col-lg-3 rs-reveal" style="transition-delay: 0.24s;">
+            <a class="rs-category" href="donaciones.html?tipo=Pantalones" data-category="Pantalones">
+              <img src="img/pantalones.jpg" alt="" loading="lazy" />
+              <div class="rs-category-label"><div><strong>Pantalones</strong><small>Mezclilla y vestir</small></div><span class="arrow"><i class="bi bi-arrow-right"></i></span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donaciones recientes (datos de la API o del modo demo) -->
+    <section class="rs-section">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 rs-reveal">
+          <div>
+            <span class="rs-eyebrow"><i class="bi bi-clock-history"></i> Recién llegadas</span>
+            <h2 class="rs-section-title mb-0">Donaciones disponibles ahora</h2>
+          </div>
+          <a href="donaciones.html" data-page-link="donaciones" class="btn btn-rs-navy">Solicitar prendas <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div id="recientesGrid" class="row g-4" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="rs-section rs-section-white">
+      <div class="container">
+        <div class="text-center mb-5 rs-reveal">
+          <span class="rs-eyebrow"><i class="bi bi-chat-heart-fill"></i> Testimonios</span>
+          <h2 class="rs-section-title">Historias de nuestra comunidad</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 rs-reveal">
+            <figure class="rs-testimonial m-0">
+              <div class="quote" aria-hidden="true">“</div>
+              <blockquote class="m-0"><p>Antes no sabía qué hacer con la ropa que ya no usaban mis hijos. Ahora la registro en dos minutos y veo cuándo llega a una casa hogar.</p></blockquote>
+              <figcaption class="who"><span class="rs-avatar" style="background:#1fa3a3">MA</span><div><strong>María A.</strong><small>Donante · Morelia</small></div></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-4 rs-reveal" style="transition-delay: 0.1s;">
+            <figure class="rs-testimonial m-0">
+              <div class="quote" aria-hidden="true">“</div>
+              <blockquote class="m-0"><p>Para la temporada de frío conseguimos más de 40 chamarras para nuestros albergados. El seguimiento nos ayuda a coordinar la recolección.</p></blockquote>
+              <figcaption class="who"><span class="rs-avatar" style="background:#0f3561">JL</span><div><strong>José L.</strong><small>Fundación Abrigo Morelia</small></div></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-4 rs-reveal" style="transition-delay: 0.2s;">
+            <figure class="rs-testimonial m-0">
+              <div class="quote" aria-hidden="true">“</div>
+              <blockquote class="m-0"><p>Como voluntaria me encanta que todo esté en un solo lugar: lo disponible, lo solicitado y lo entregado. Cero hojas de cálculo.</p></blockquote>
+              <figcaption class="who"><span class="rs-avatar" style="background:#583196">SR</span><div><strong>Sofía R.</strong><small>Voluntaria · Casa Hogar Esperanza</small></div></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-3 text-center rs-reveal">
+          <p class="text-muted small fw-semibold text-uppercase mb-3" style="letter-spacing: .08em;">Organizaciones que reciben donaciones</p>
+          <div class="rs-partners">
+            <span class="rs-partner"><i class="bi bi-house-heart"></i> Casa Hogar Esperanza</span>
+            <span class="rs-partner"><i class="bi bi-snow"></i> Fundación Abrigo</span>
+            <span class="rs-partner"><i class="bi bi-people"></i> Centro Vasco de Quiroga</span>
+            <span class="rs-partner"><i class="bi bi-moon-stars"></i> Albergue Tata Vasco</span>
+            <span class="rs-partner"><i class="bi bi-mortarboard"></i> UTM Voluntariado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="rs-section">
+      <div class="container" style="max-width: 860px;">
+        <div class="text-center mb-4 rs-reveal">
+          <span class="rs-eyebrow"><i class="bi bi-question-circle-fill"></i> Preguntas frecuentes</span>
+          <h2 class="rs-section-title">¿Tienes dudas?</h2>
+        </div>
+        <div class="accordion rs-faq rs-reveal" id="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">¿Necesito crear una cuenta para donar?</button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+              <div class="accordion-body">No. Solo llenas el formulario con los datos de la ropa. No pedimos datos personales sensibles.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">¿Qué tipo de ropa aceptan?</button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Ropa, calzado y accesorios limpios y en buen estado: sin roturas, manchas ni malos olores. Si tú la volverías a usar, ¡sirve!</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">¿Dónde entrego las prendas?</button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">En cualquiera de nuestros puntos de acopio (los encuentras en la pantalla de registro) o la organización receptora coordina la recolección contigo.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">¿Cómo se registra mi organización como receptora?</button>
+            </h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">En esta versión basta con indicar el nombre de la organización al solicitar una donación. Próximamente habrá un registro verificado de organizaciones.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción -->
+    <section class="pb-5">
+      <div class="container">
+        <div class="rs-cta rs-reveal">
+          <div class="row align-items-center g-4 position-relative">
+            <div class="col-lg-8">
+              <h2 class="h1 mb-2">¿Tienes ropa que ya no usas?</h2>
+              <p class="mb-0 fs-5">Dale una segunda vida y ayuda a una familia de Morelia este invierno.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="donar.html" data-page-link="donar" class="btn btn-rs-yellow btn-lg px-4 py-3">
+                <i class="bi bi-heart-fill"></i> Donar ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rs-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>
