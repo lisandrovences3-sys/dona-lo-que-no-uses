@@ -10,27 +10,38 @@ Aplicación web responsiva para la gestión de donaciones de ropa en buen estado
 3. **Donaciones disponibles (`/donaciones`)**: Catálogo con filtros por tipo de prenda y talla, tarjetas visuales y modal para registrar una solicitud.
 4. **Seguimiento de donaciones (`/seguimiento`)**: Tabla con el estado en tiempo real de cada donación (`Disponible`, `Solicitada`, `En proceso`, `Entregada`) y control para actualizar su avance.
 
-## Requisitos (XAMPP)
+## Requisitos
 
-- XAMPP con **Apache** y **MySQL** activos (PHP 8.0+).
+- **Node.js 18+** (con npm).
+- XAMPP con **MySQL** activo (Apache es opcional).
 
 ## Puesta en marcha rápida
 
-1. Abre el **Panel de Control de XAMPP** e inicia **Apache** y **MySQL**.
-2. La base de datos `red_solidaria`, sus tablas y los datos de ejemplo se crean **automáticamente** en la primera petición a la API.  
-   *(Opcional)* También puedes importar manualmente `database/schema.sql` y `database/seed.sql` en **phpMyAdmin**, o ejecutar:
+1. Abre el **Panel de Control de XAMPP** e inicia **MySQL**.
+2. Instala las dependencias (solo la primera vez):
    ```powershell
-   php scripts/init_db.php
+   npm install
    ```
-3. Abre en tu navegador:
-   - `http://localhost/proyecto/inicio`
-   - `http://localhost/proyecto/donar`
-   - `http://localhost/proyecto/donaciones`
-   - `http://localhost/proyecto/seguimiento`
+3. Crea la base de datos `red_solidaria` con sus tablas y datos de ejemplo:
+   ```powershell
+   npm run db:init
+   ```
+   *(Si no lo haces, se crea automáticamente al arrancar la API. `npm run db:reset` la borra y la vuelve a crear con los datos de ejemplo.)*
+4. Inicia el servidor:
+   ```powershell
+   npm start
+   ```
+5. Abre en tu navegador:
+   - `http://localhost:3000/inicio`
+   - `http://localhost:3000/donar`
+   - `http://localhost:3000/donaciones`
+   - `http://localhost:3000/seguimiento`
+
+La conexión a MySQL usa `root` sin contraseña en `127.0.0.1:3306` (valores por defecto de XAMPP). Se puede cambiar con las variables de entorno `RS_DB_HOST`, `RS_DB_PORT`, `RS_DB_NAME`, `RS_DB_USER`, `RS_DB_PASS` y el puerto del servidor con `PORT`.
 
 ## Modo demostración (prototipo)
 
-Si la API PHP/MySQL no responde (XAMPP apagado, MySQL detenido o los HTML abiertos con doble clic), el frontend cambia solo a **modo demostración**: usa los datos de ejemplo de `frontend/js/mock.js` y guarda los cambios en el `localStorage` del navegador. Un banner amarillo lo indica, con un botón **Reiniciar datos** que restaura los datos de ejemplo.
+Si la API Node.js/MySQL no responde (servidor Node sin iniciar, MySQL detenido o los HTML abiertos con doble clic), el frontend cambia solo a **modo demostración**: usa los datos de ejemplo de `frontend/js/mock.js` y guarda los cambios en el `localStorage` del navegador. Un banner amarillo lo indica, con un botón **Reiniciar datos** que restaura los datos de ejemplo.
 
 Contenido estático del prototipo: estadísticas de impacto, testimonios, organizaciones aliadas, preguntas frecuentes, puntos de acopio y el boletín (simulado). Las fotos de la donación solo se previsualizan y no se envían.
 

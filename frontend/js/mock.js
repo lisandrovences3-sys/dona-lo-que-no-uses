@@ -1,7 +1,7 @@
 /**
  * Datos estáticos de demostración.
  *
- * Se usan automáticamente cuando la API PHP/MySQL no está disponible, para que el
+ * Se usan automáticamente cuando la API Node.js/MySQL no está disponible, para que el
  * prototipo funcione abriendo los HTML directamente o sin XAMPP. Los cambios se
  * guardan en localStorage del navegador y se pueden reiniciar desde el banner.
  */
@@ -198,7 +198,7 @@ window.RedSolidariaMock = (function () {
   }
 
   /**
-   * Emula el enrutador de backend/api/index.php.
+   * Emula el enrutador de backend/routes/api.js.
    */
   function handle(route, method, query, body) {
     const segments = route.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);

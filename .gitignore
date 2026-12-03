@@ -9,3 +9,5 @@ Thumbs.db
 .env
 *.log
 backups/*.sql
+
+node_modules/

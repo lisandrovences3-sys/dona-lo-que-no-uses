@@ -1,5 +1,5 @@
 /**
- * Cliente HTTP para comunicarse con la API REST en PHP/MySQL.
+ * Cliente HTTP para comunicarse con la API REST en Node.js/MySQL.
  *
  * Si el servidor no responde (sin XAMPP, archivo abierto con file:// o MySQL apagado),
  * cambia automáticamente a "modo demostración" usando los datos de js/mock.js.
@@ -84,7 +84,7 @@ window.RedSolidariaAPI = (function () {
       response = await fetch(apiUrl(route, queryParams), fetchOptions);
       data = await response.json();
     } catch (networkOrParseError) {
-      // Sin servidor PHP o respuesta no JSON: continuar con datos de demostración.
+      // Sin servidor Node o respuesta no JSON: continuar con datos de demostración.
       enableDemoMode();
       return mockRequest(route, options, queryParams);
     }

@@ -1,11 +1,10 @@
 Options -Indexes
-DirectoryIndex frontend/inicio.html index.php
+DirectoryIndex frontend/inicio.html
 
+# Respaldo para abrir el frontend desde Apache (http://localhost/proyecto/...).
+# La API la sirve el servidor Node.js (npm start → http://localhost:3000/api).
 <IfModule mod_rewrite.c>
   RewriteEngine On
-
-  # API REST
-  RewriteRule ^api/?(.*)$ backend/api/index.php?route=$1 [QSA,L]
 
   # Recursos estáticos servidos desde /frontend cuando se usa URL limpia
   RewriteRule ^(css|js|img)/(.*)$ frontend/$1/$2 [L]
@@ -15,4 +14,7 @@ DirectoryIndex frontend/inicio.html index.php
   RewriteRule ^donar(\.html)?/?$ frontend/donar.html [L]
   RewriteRule ^donaciones(\.html)?/?$ frontend/donaciones.html [L]
   RewriteRule ^seguimiento(\.html)?/?$ frontend/seguimiento.html [L]
+
+  # No exponer el código del servidor ni las dependencias de Node
+  RewriteRule ^(backend|node_modules|scripts)(/|$) - [F,L]
 </IfModule>

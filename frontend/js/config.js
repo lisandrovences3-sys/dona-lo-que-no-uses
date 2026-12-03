@@ -23,16 +23,24 @@ window.RedSolidariaConfig = (function () {
     return `${projectBase}/${pageName}`;
   }
 
+  // La API corre en el servidor Node (npm start, puerto 3000). Si la página se sirve
+  // desde ese mismo servidor se usa una ruta relativa; si se abre desde Apache
+  // (http://localhost/proyecto/...) se apunta al servidor Node directamente.
+  const API_PORT = '3000';
+  const apiBase =
+    window.location.port === API_PORT
+      ? '/api'
+      : `${window.location.protocol}//${window.location.hostname || 'localhost'}:${API_PORT}/api`;
+
   function apiUrl(route, queryParams = {}) {
-    const base = `${projectBase}/backend/api/index.php`;
     const params = new URLSearchParams();
-    params.set('route', route.replace(/^\/+/, ''));
     Object.entries(queryParams).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
         params.set(key, String(value));
       }
     });
-    return `${base}?${params.toString()}`;
+    const query = params.toString();
+    return `${apiBase}/${route.replace(/^\/+/, '')}${query ? `?${query}` : ''}`;
   }
 
   function imageForCategory(tipoPrenda) {
